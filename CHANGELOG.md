@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0 · 2026-12-22
+
+- New agent `resolve-conflict`: when you ask, resolves a pull request's merge
+  conflicts in the conflicted files only, keeping both sides' intentions where
+  possible. You review the result before it's pushed as a merge commit.
+
 ## v1.1.0 · 2026-12-21
 
 - New agent `diagnose-build`: explains why a pull request's build failed,
