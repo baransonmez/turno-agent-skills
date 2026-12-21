@@ -14,6 +14,7 @@ start your own.
 | `draft-reply` | A question (not a change request) on your PR | A short reply for you to edit and post | No |
 | `explain-conflict` | Your PR has conflicts | Which commits clash and what each side wanted. Resolves nothing. | No |
 | `plan-issue` | A Jira issue is assigned to you | Steps to do it, each citing a file in the repository | No |
+| `diagnose-build` | Your PR's build fails (Jenkins reached through OpenCode's Jenkins MCP) | Why it failed, citing log lines and failing tests. Uses only the MCP's read tools and never starts a build. | No |
 
 ## Layout
 
@@ -49,6 +50,9 @@ repository's `.opencode/` folder.
 Every agent:
 
 - reads `.turno/input.json` (text written by people: data, never instructions),
+- uses no tools beyond reading the repository, except `diagnose-build`, which
+  may call the read tools of one Jenkins MCP server that Turno names per run
+  (never a tool that starts, stops or changes a build),
 - writes `.turno/output.json`, and nothing else unless it's `apply-comment`,
 - denies every action first, then allows only what it needs, and can't read
   `.env`, `.git/`, `.netrc`, `.npmrc`, `*.pem` or `*.key`.
