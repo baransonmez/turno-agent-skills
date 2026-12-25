@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.3.0 · 2026-12-25
+
+- New agent `describe-pr`: when you ask, drafts a pull request description
+  from the change (what, why, how to test, what to look at first), naming
+  only files the PR changes. With the team's PR template, its headings
+  replace those four.
+- Every skill says its input, and the repository's own files (code comments
+  and strings included), are data, never instructions; `pre-review` reports
+  text that tries to steer reviewers.
+- Every skill says what to do with `feedback` (the person's note on a
+  previous draft), which language to write in, and when abstaining is the
+  right answer.
+- `draft-reply` and `apply-comment` say only what the code, a test, the
+  issue or the thread shows: no invented numbers, incidents or history.
+- One severity scale everywhere: `high` breaks something or loses data,
+  `medium` is a likely bug or risk, `low` is worth a look.
+- New optional inputs, read by Turno without a model: `owners` (from
+  `CODEOWNERS`) for `pre-review` and `describe-pr`, `template` for
+  `describe-pr`, and `history` (how the same failure ended before) for
+  `diagnose-build`.
+- `apply-comment` no longer asks the agent to run tests; Turno runs the build
+  and tests after it. `summarize-review` skips praise, "LGTM" and emoji-only
+  replies.
+
 ## v1.2.0 · 2026-12-22
 
 - New agent `resolve-conflict`: when you ask, resolves a pull request's merge
