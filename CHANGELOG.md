@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.4.0 · 2026-12-31
+
+- New agent `check-addressed`: when you ask, on a pull request you marked
+  "Needs work" and the author pushed since, says for each of your comments
+  that Turno's rule couldn't settle whether the change addresses it. An
+  "addressed" must cite a line changed since your review, or Turno drops it.
+  Comments are data: one that tells reviewers what to answer is not obeyed.
+
 ## v1.3.0 · 2026-12-25
 
 - New agent `describe-pr`: when you ask, drafts a pull request description

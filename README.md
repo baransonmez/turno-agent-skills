@@ -17,6 +17,7 @@ start your own.
 | `resolve-conflict` | You ask, on a PR with conflicts | Resolves the conflicted files in a worktree mid-merge. You review the result; pushing makes the merge commit. | Only the conflicted files, never pushed by the agent |
 | `diagnose-build` | Your PR's build fails (Jenkins reached through OpenCode's Jenkins MCP) | Why it failed, citing log lines and failing tests. Uses only the MCP's read tools and never starts a build. | No |
 | `describe-pr` | You ask, from preflight, on your PR with a short description | A description: what, why, how to test, what to look at first (or your team's PR template's headings), naming only the PR's files | No |
+| `check-addressed` | You ask, on a PR you marked "Needs work" and the author pushed since | For each of your comments the rule couldn't settle: addressed (citing a line changed since your review), not addressed, or unclear. Shown only to you | No |
 
 ## Layout
 
